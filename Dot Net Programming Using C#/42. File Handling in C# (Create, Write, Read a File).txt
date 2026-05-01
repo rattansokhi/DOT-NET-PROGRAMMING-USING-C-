@@ -1,0 +1,22 @@
+42. File Handling in C# (Create, Write, Read a File)
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        string path = "sample.txt";
+
+        // Writing to file
+        Console.WriteLine("Writing to file...");
+        File.WriteAllText(path, "Hello, this is a sample file created using C#.\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+
+        // Reading from file
+        Console.WriteLine("\nReading from file:\n");
+        string content = File.ReadAllText(path);
+        Console.WriteLine(content);
+
+        Console.WriteLine("\nFile handling completed successfully!");
+    }
+}

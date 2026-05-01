@@ -1,0 +1,38 @@
+51. Constructor and Destructor Example
+using System;
+
+class Student
+{
+    public int Id;
+    public string Name;
+
+    // Parameterized Constructor
+    public Student(int id, string name)
+    {
+        Id = id;
+        Name = name;
+        Console.WriteLine("Constructor called: Student created");
+    }
+
+    // Destructor
+    ~Student()
+    {
+        Console.WriteLine("Destructor called: Student object destroyed");
+    }
+
+    public void Display()
+    {
+        Console.WriteLine("ID: " + Id + ", Name: " + Name);
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        Student s1 = new Student(101, "Rattan");
+        s1.Display();
+    }
+}

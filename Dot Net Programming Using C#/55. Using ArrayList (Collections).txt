@@ -1,0 +1,19 @@
+55. Using ArrayList (Collections)
+using System;
+using System.Collections;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        ArrayList list = new ArrayList();
+        list.Add(10);
+        list.Add(20);
+        list.Add("Rattan");
+
+        foreach (var item in list)
+            Console.WriteLine(item);
+    }
+}

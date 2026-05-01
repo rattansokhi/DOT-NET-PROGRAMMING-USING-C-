@@ -1,0 +1,19 @@
+56. Using Dictionary (Key-Value Pair)
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        Dictionary<int, string> dict = new Dictionary<int, string>();
+        dict.Add(1, "Rattan");
+        dict.Add(2, "Singh");
+        dict.Add(3, "Sokhi");
+
+        foreach (var kvp in dict)
+            Console.WriteLine(kvp.Key + " : " + kvp.Value);
+    }
+}

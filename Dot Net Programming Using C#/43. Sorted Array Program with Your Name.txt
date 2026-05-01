@@ -1,0 +1,30 @@
+43. Sorted Array Program with Your Name
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        int[] arr = { 5, 2, 8, 1, 9 };
+        int temp;
+
+        for (int i = 0; i < arr.Length - 1; i++)
+        {
+            for (int j = 0; j < arr.Length - i - 1; j++)
+            {
+                if (arr[j] > arr[j + 1])
+                {
+                    temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+
+        Console.WriteLine("Sorted Array:");
+        foreach (int num in arr)
+            Console.Write(num + " ");
+    }
+}

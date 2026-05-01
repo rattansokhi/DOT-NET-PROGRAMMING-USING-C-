@@ -1,0 +1,15 @@
+53. Enum Example
+using System;
+
+enum Days { Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday }
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        Days today = Days.Wednesday;
+        Console.WriteLine("Today is: " + today);
+    }
+}

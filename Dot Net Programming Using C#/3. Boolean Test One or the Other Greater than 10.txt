@@ -1,0 +1,20 @@
+3. Boolean Test: One or the Other (But Not Both) is Greater Than 10
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter first number (var1): ");
+        int var1 = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter second number (var2): ");
+        int var2 = int.Parse(Console.ReadLine());
+
+        bool result = (var1 > 10) ^ (var2 > 10); // XOR → true only if one is >10
+
+        Console.WriteLine($"\nExactly one value is greater than 10: {result}");
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

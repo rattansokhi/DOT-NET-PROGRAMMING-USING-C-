@@ -1,0 +1,26 @@
+45. Prime Numbers Program with Your Name
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        Console.WriteLine("Prime numbers from 1 to 25:");
+        for (int num = 2; num <= 25; num++)
+        {
+            bool isPrime = true;
+            for (int i = 2; i <= Math.Sqrt(num); i++)
+            {
+                if (num % i == 0)
+                {
+                    isPrime = false;
+                    break;
+                }
+            }
+            if (isPrime)
+                Console.Write(num + " ");
+        }
+    }
+}

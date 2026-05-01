@@ -1,0 +1,21 @@
+9. Boxing and Unboxing in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Boxing: Converting value type → object
+        int num = 25;
+        object boxedNum = num;
+
+        // Unboxing: Converting object → value type
+        int unboxedNum = (int)boxedNum;
+
+        Console.WriteLine($"Original value (Value Type): {num}");
+        Console.WriteLine($"Boxed value (Object Type): {boxedNum}");
+        Console.WriteLine($"Unboxed value (Value Type): {unboxedNum}");
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

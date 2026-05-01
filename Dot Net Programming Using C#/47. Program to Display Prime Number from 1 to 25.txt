@@ -1,0 +1,24 @@
+47. Program to Display Prime Numbers from 1 to 25
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Prime numbers from 1 to 25:");
+        for (int num = 2; num <= 25; num++)
+        {
+            bool isPrime = true;
+            for (int i = 2; i <= Math.Sqrt(num); i++)
+            {
+                if (num % i == 0)
+                {
+                    isPrime = false;
+                    break;
+                }
+            }
+            if (isPrime)
+                Console.Write(num + " ");
+        }
+    }
+}

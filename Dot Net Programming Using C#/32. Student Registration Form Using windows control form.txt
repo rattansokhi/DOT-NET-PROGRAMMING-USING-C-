@@ -1,0 +1,36 @@
+32. Student Registration Form Using Windows Form Controls in C#
+
+⭐ Instructions:
+This is a simple Windows Forms program with TextBoxes, Labels, and a Button to display student info.
+
+using System;
+using System.Windows.Forms;
+
+namespace StudentRegistrationForm
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void btnSubmit_Click(object sender, EventArgs e)
+        {
+            string name = txtName.Text;
+            string roll = txtRoll.Text;
+            string course = txtCourse.Text;
+            string dob = txtDOB.Text;
+
+            string details =
+                "Student Registration Details:\n\n" +
+                "Name: " + name + "\n" +
+                "Roll No: " + roll + "\n" +
+                "Course: " + course + "\n" +
+                "Date of Birth: " + dob + "\n\n" +
+                "This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044";
+
+            MessageBox.Show(details, "Student Information");
+        }
+    }
+}

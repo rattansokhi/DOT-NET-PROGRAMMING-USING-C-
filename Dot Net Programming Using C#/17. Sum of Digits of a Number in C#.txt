@@ -1,0 +1,24 @@
+17. Sum of Digits of a Number in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter a number: ");
+        int num = int.Parse(Console.ReadLine());
+
+        int sum = 0;
+        int temp = num;
+
+        while (temp > 0)
+        {
+            sum += temp % 10;  // last digit
+            temp /= 10;        // remove last digit
+        }
+
+        Console.WriteLine($"\nSum of digits = {sum}");
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

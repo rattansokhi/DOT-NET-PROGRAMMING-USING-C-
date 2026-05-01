@@ -1,0 +1,31 @@
+39. Sort Names Alphabetically (Case-Insensitive) in C#
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter number of names: ");
+        int count = int.Parse(Console.ReadLine());
+
+        List<string> names = new List<string>();
+
+        Console.WriteLine("\nEnter the names:");
+        for (int i = 0; i < count; i++)
+        {
+            names.Add(Console.ReadLine());
+        }
+
+        // Sorting (case-insensitive)
+        names.Sort(StringComparer.OrdinalIgnoreCase);
+
+        Console.WriteLine("\nNames in Alphabetical Order:");
+        foreach (string name in names)
+        {
+            Console.WriteLine(name);
+        }
+
+        Console.WriteLine("\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

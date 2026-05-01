@@ -1,0 +1,38 @@
+50.Error Handling (Try-Catch-Finally)
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        try
+        {
+            Console.Write("Enter numerator: ");
+            int a = int.Parse(Console.ReadLine());
+            Console.Write("Enter denominator: ");
+            int b = int.Parse(Console.ReadLine());
+            Console.WriteLine("Result = " + (a / b));
+
+            int[] arr = { 1, 2, 3 };
+            Console.WriteLine(arr[5]); // Index out of range
+        }
+        catch (DivideByZeroException)
+        {
+            Console.WriteLine("Cannot divide by zero!");
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Invalid input format!");
+        }
+        catch (IndexOutOfRangeException)
+        {
+            Console.WriteLine("Array index out of range!");
+        }
+        finally
+        {
+            Console.WriteLine("Execution completed.");
+        }
+    }
+}

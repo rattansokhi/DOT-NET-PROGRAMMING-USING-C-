@@ -1,0 +1,56 @@
+28. Inheritance (Multilevel and Hierarchical) in C#
+using System;
+
+// Base Class
+class Animal
+{
+    public void Eat()
+    {
+        Console.WriteLine("Animal eats food.");
+    }
+}
+
+// Multilevel Inheritance
+class Dog : Animal
+{
+    public void Bark()
+    {
+        Console.WriteLine("Dog barks.");
+    }
+}
+
+class Puppy : Dog
+{
+    public void Weep()
+    {
+        Console.WriteLine("Puppy weeps.");
+    }
+}
+
+// Hierarchical Inheritance
+class Cat : Animal
+{
+    public void Meow()
+    {
+        Console.WriteLine("Cat meows.");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Multilevel Inheritance:");
+        Puppy p = new Puppy();
+        p.Eat();
+        p.Bark();
+        p.Weep();
+
+        Console.WriteLine("\nHierarchical Inheritance:");
+        Cat c = new Cat();
+        c.Eat();
+        c.Meow();
+
+        Console.WriteLine("\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

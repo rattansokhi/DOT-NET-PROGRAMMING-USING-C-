@@ -1,0 +1,19 @@
+1. Multiplication Table in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter a number: ");
+        int num = int.Parse(Console.ReadLine());
+
+        Console.WriteLine($"Multiplication table for {num}:");
+        for (int i = 1; i <= 10; i++)
+        {
+            Console.WriteLine($"{num} x {i} = {num * i}");
+        }
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

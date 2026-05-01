@@ -1,0 +1,24 @@
+7. Command Line Arguments Processing in C#
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine("Command Line Arguments Received:");
+
+        if (args.Length == 0)
+        {
+            Console.WriteLine("No arguments passed.");
+        }
+        else
+        {
+            for (int i = 0; i < args.Length; i++)
+            {
+                Console.WriteLine($"Argument {i + 1}: {args[i]}");
+            }
+        }
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

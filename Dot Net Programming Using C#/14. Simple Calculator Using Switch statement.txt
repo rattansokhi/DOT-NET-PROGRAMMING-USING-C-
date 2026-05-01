@@ -1,0 +1,49 @@
+14. Simple Calculator Using Switch Statement in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter first number: ");
+        double num1 = double.Parse(Console.ReadLine());
+
+        Console.Write("Enter second number: ");
+        double num2 = double.Parse(Console.ReadLine());
+
+        Console.Write("Enter operator (+, -, *, /): ");
+        char op = char.Parse(Console.ReadLine());
+
+        double result = 0;
+
+        switch (op)
+        {
+            case '+':
+                result = num1 + num2;
+                break;
+
+            case '-':
+                result = num1 - num2;
+                break;
+
+            case '*':
+                result = num1 * num2;
+                break;
+
+            case '/':
+                if (num2 != 0)
+                    result = num1 / num2;
+                else
+                    Console.WriteLine("Error: Division by zero not allowed!");
+                break;
+
+            default:
+                Console.WriteLine("Invalid operator!");
+                break;
+        }
+
+        Console.WriteLine($"\nResult = {result}");
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

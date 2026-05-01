@@ -1,0 +1,39 @@
+46. Program Demonstrating Error Types with try, catch, finally
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            Console.Write("Enter numerator: ");
+            int a = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter denominator: ");
+            int b = int.Parse(Console.ReadLine());
+
+            int result = a / b;
+            Console.WriteLine("Result = " + result);
+
+            int[] arr = { 1, 2, 3 };
+            Console.WriteLine(arr[5]); // Index out of range
+        }
+        catch (DivideByZeroException ex)
+        {
+            Console.WriteLine("Error: Cannot divide by zero!");
+        }
+        catch (FormatException ex)
+        {
+            Console.WriteLine("Error: Invalid input format!");
+        }
+        catch (IndexOutOfRangeException ex)
+        {
+            Console.WriteLine("Error: Array index out of range!");
+        }
+        finally
+        {
+            Console.WriteLine("Program ends here (finally block executed).");
+        }
+    }
+}

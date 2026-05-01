@@ -1,0 +1,163 @@
+33. Windows Application with Database (Course & Student Details)
+
+Operations Required:
+
+Enter new course details
+
+Enter new student details
+
+Display students belonging to a selected course
+
+Display students who took admission in a selected year
+
+⭐ A. Database Structure
+Course Table
+C_ID int (Primary Key)
+C_Name varchar(50)
+
+Student Table
+RollNo int (Primary Key)
+S_Name varchar(50)
+Address varchar(100)
+C_ID int (Foreign Key referencing Course.C_ID)
+AdmissionYear int
+
+⭐ B. Database Connection String
+
+Use SQL Server:
+
+string conString = "Data Source=.;Initial Catalog=STUDENT;Integrated Security=True";
+
+⭐ C. Windows Forms Code
+
+Below is the full working code with buttons for all operations.
+
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Windows.Forms;
+
+namespace StudentDBApp
+{
+    public partial class Form1 : Form
+    {
+        string conString = "Data Source=.;Initial Catalog=STUDENT;Integrated Security=True";
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        // Button 1 → Add Course
+        private void btnAddCourse_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(conString))
+            {
+                string query = "INSERT INTO Course (C_ID, C_Name) VALUES (@id, @name)";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@id", int.Parse(txtCourseID.Text));
+                cmd.Parameters.AddWithValue("@name", txtCourseName.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Course Added Successfully!\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+            }
+        }
+
+        // Button 2 → Add Student
+        private void btnAddStudent_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(conString))
+            {
+                string query = "INSERT INTO Student (RollNo, S_Name, Address, C_ID, AdmissionYear) " +
+                               "VALUES (@roll, @name, @addr, @cid, @year)";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@roll", int.Parse(txtRoll.Text));
+                cmd.Parameters.AddWithValue("@name", txtStuName.Text);
+                cmd.Parameters.AddWithValue("@addr", txtAddress.Text);
+                cmd.Parameters.AddWithValue("@cid", int.Parse(txtCourseIdStudent.Text));
+                cmd.Parameters.AddWithValue("@year", int.Parse(txtAdmYear.Text));
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Student Added Successfully!\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+            }
+        }
+
+        // Button 3 → Show students by Course ID
+        private void btnShowByCourse_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(conString))
+            {
+                string query = "SELECT * FROM Student WHERE C_ID = @cid";
+
+                SqlDataAdapter da = new SqlDataAdapter(query, con);
+                da.SelectCommand.Parameters.AddWithValue("@cid", int.Parse(txtSearchCourseID.Text));
+
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                dataGridView1.DataSource = dt;
+            }
+        }
+
+        // Button 4 → Show students by Admission Year
+        private void btnShowByYear_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(conString))
+            {
+                string query = "SELECT * FROM Student WHERE AdmissionYear = @ay";
+
+                SqlDataAdapter da = new SqlDataAdapter(query, con);
+                da.SelectCommand.Parameters.AddWithValue("@ay", int.Parse(txtSearchYear.Text));
+
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                dataGridView1.DataSource = dt;
+            }
+        }
+    }
+}
+⭐ D. Required Controls in Form
+1. Course Entry Section
+
+Label + TextBox → Course ID → txtCourseID
+
+Label + TextBox → Course Name → txtCourseName
+
+Button → btnAddCourse → Text: Add Course
+
+2. Student Entry Section
+
+TextBox → Roll No → txtRoll
+
+TextBox → Student Name → txtStuName
+
+TextBox → Address → txtAddress
+
+TextBox → Course ID → txtCourseIdStudent
+
+TextBox → Admission Year → txtAdmYear
+
+Button → btnAddStudent → Text: Add Student
+
+3. Search Section
+
+TextBox → Search by Course ID → txtSearchCourseID
+
+Button → btnShowByCourse
+
+TextBox → Search by Admission Year → txtSearchYear
+
+Button → btnShowByYear
+
+4. DataGridView
+
+dataGridView1 to display results

@@ -1,0 +1,49 @@
+58. Console Registration Form
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Personal line for exams
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        Console.WriteLine("---- Registration Form ----");
+
+        // Take user inputs
+        Console.Write("Enter Full Name: ");
+        string name = Console.ReadLine();
+
+        Console.Write("Enter Age: ");
+        int age = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter Email: ");
+        string email = Console.ReadLine();
+
+        Console.Write("Enter Username: ");
+        string username = Console.ReadLine();
+
+        Console.Write("Enter Password: ");
+        string password = Console.ReadLine();
+
+        // Basic validation
+        if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(email) ||
+            string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+        {
+            Console.WriteLine("\nError: All fields are required!");
+        }
+        else if (age < 18)
+        {
+            Console.WriteLine("\nError: You must be at least 18 years old to register.");
+        }
+        else
+        {
+            Console.WriteLine("\nRegistration Successful!");
+            Console.WriteLine("Your Details:");
+            Console.WriteLine("Name: " + name);
+            Console.WriteLine("Age: " + age);
+            Console.WriteLine("Email: " + email);
+            Console.WriteLine("Username: " + username);
+        }
+    }
+}

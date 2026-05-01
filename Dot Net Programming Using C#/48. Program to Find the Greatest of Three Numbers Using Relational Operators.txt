@@ -1,0 +1,28 @@
+48. Program to Find the Greatest of Three Numbers Using Relational Operators
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter first number: ");
+        int a = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter second number: ");
+        int b = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter third number: ");
+        int c = int.Parse(Console.ReadLine());
+
+        int greatest;
+
+        if (a > b && a > c)
+            greatest = a;
+        else if (b > a && b > c)
+            greatest = b;
+        else
+            greatest = c;
+
+        Console.WriteLine("The greatest number is: " + greatest);
+    }
+}

@@ -1,0 +1,25 @@
+20. Sum of All Elements of an Array in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter number of elements in array: ");
+        int size = int.Parse(Console.ReadLine());
+
+        int[] arr = new int[size];
+        int sum = 0;
+
+        Console.WriteLine("\nEnter array elements:");
+        for (int i = 0; i < size; i++)
+        {
+            arr[i] = int.Parse(Console.ReadLine());
+            sum += arr[i];
+        }
+
+        Console.WriteLine($"\nSum of all elements = {sum}");
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

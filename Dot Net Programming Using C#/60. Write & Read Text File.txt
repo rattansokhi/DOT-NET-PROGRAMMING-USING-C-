@@ -1,0 +1,20 @@
+60. Write & Read Text File
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        string path = "data.txt";
+
+        // Writing to file
+        File.WriteAllText(path, "Hello! This is C# file handling example.\nBy Rattan Sokhi.");
+
+        // Reading from file
+        string content = File.ReadAllText(path);
+        Console.WriteLine("File Content:\n" + content);
+    }
+}

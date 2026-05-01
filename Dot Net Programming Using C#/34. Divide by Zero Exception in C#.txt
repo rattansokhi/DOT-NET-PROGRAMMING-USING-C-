@@ -1,0 +1,27 @@
+34. Divide by Zero Exception in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            Console.Write("Enter numerator: ");
+            int num = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter denominator: ");
+            int den = int.Parse(Console.ReadLine());
+
+            int result = num / den;
+
+            Console.WriteLine($"\nResult = {result}");
+        }
+        catch (DivideByZeroException)
+        {
+            Console.WriteLine("\nError: Cannot divide by zero!");
+        }
+
+        Console.WriteLine("\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

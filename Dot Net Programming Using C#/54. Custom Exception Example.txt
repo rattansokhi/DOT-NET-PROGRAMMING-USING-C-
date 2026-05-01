@@ -1,0 +1,30 @@
+54. Custom Exception Example
+using System;
+
+class NegativeNumberException : Exception
+{
+    public NegativeNumberException(string msg) : base(msg) { }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        Console.Write("Enter a number: ");
+        int num = int.Parse(Console.ReadLine());
+
+        try
+        {
+            if (num < 0)
+                throw new NegativeNumberException("Negative number not allowed!");
+            else
+                Console.WriteLine("You entered: " + num);
+        }
+        catch (NegativeNumberException ex)
+        {
+            Console.WriteLine("Error: " + ex.Message);
+        }
+    }
+}

@@ -1,0 +1,34 @@
+44. Matrix Transpose Program with Your Name
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        int[,] matrix = { { 1, 2, 3 }, { 4, 5, 6 } };
+        int rows = matrix.GetLength(0);
+        int cols = matrix.GetLength(1);
+
+        int[,] transpose = new int[cols, rows];
+
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < cols; j++)
+            {
+                transpose[j, i] = matrix[i, j];
+            }
+        }
+
+        Console.WriteLine("Transpose of the matrix:");
+        for (int i = 0; i < cols; i++)
+        {
+            for (int j = 0; j < rows; j++)
+            {
+                Console.Write(transpose[i, j] + " ");
+            }
+            Console.WriteLine();
+        }
+    }
+}

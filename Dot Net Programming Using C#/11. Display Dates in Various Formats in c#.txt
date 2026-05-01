@@ -1,0 +1,22 @@
+11. Display Dates in Various Formats in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        DateTime today = DateTime.Now;
+
+        Console.WriteLine("Different Date Formats:\n");
+
+        Console.WriteLine("Short Date: " + today.ToShortDateString());
+        Console.WriteLine("Long Date: " + today.ToLongDateString());
+        Console.WriteLine("Time: " + today.ToLongTimeString());
+        Console.WriteLine("Custom Format 1 (dd/MM/yyyy): " + today.ToString("dd/MM/yyyy"));
+        Console.WriteLine("Custom Format 2 (MM-dd-yyyy): " + today.ToString("MM-dd-yyyy"));
+        Console.WriteLine("Custom Format 3 (dddd, dd MMMM yyyy): " + today.ToString("dddd, dd MMMM yyyy"));
+        Console.WriteLine("Custom Format 4 (yyyy-MM-dd HH:mm:ss): " + today.ToString("yyyy-MM-dd HH:mm:ss"));
+
+        Console.WriteLine("\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

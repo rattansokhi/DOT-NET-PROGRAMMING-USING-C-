@@ -1,0 +1,39 @@
+57. Console Login Form
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Personal line for exams
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044\n");
+
+        // Predefined username and password
+        string correctUsername = "Rattan";
+        string correctPassword = "12345";
+
+        Console.Write("Enter Username: ");
+        string username = Console.ReadLine();
+
+        Console.Write("Enter Password: ");
+        string password = Console.ReadLine();
+
+        // Check login credentials
+        if (username == correctUsername && password == correctPassword)
+        {
+            Console.WriteLine("\nLogin Successful! Welcome, " + username);
+        }
+        else if (username != correctUsername && password == correctPassword)
+        {
+            Console.WriteLine("\nIncorrect Username!");
+        }
+        else if (username == correctUsername && password != correctPassword)
+        {
+            Console.WriteLine("\nIncorrect Password!");
+        }
+        else
+        {
+            Console.WriteLine("\nLogin Failed! Both Username and Password are incorrect.");
+        }
+    }
+}

@@ -1,0 +1,40 @@
+19. Concatenate Strings, Find Substring & Replace Substring in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter first string: ");
+        string str1 = Console.ReadLine();
+
+        Console.Write("Enter second string: ");
+        string str2 = Console.ReadLine();
+
+        // Concatenation
+        string concatenated = str1 + " " + str2;
+        Console.WriteLine($"\nConcatenated String: {concatenated}");
+
+        // Substring
+        Console.Write("\nEnter starting index for substring: ");
+        int start = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter length of substring: ");
+        int length = int.Parse(Console.ReadLine());
+
+        string substring = concatenated.Substring(start, length);
+        Console.WriteLine($"Substring: {substring}");
+
+        // Replace
+        Console.Write("\nEnter text to replace: ");
+        string oldText = Console.ReadLine();
+
+        Console.Write("Enter new text: ");
+        string newText = Console.ReadLine();
+
+        string replacedString = concatenated.Replace(oldText, newText);
+        Console.WriteLine($"String After Replace: {replacedString}");
+
+        Console.WriteLine("\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

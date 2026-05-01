@@ -1,0 +1,23 @@
+10. Difference Between Two Dates in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter first date (yyyy-mm-dd): ");
+        DateTime date1 = DateTime.Parse(Console.ReadLine());
+
+        Console.Write("Enter second date (yyyy-mm-dd): ");
+        DateTime date2 = DateTime.Parse(Console.ReadLine());
+
+        TimeSpan difference = date2 - date1;
+
+        Console.WriteLine($"\nDifference Between Dates:");
+        Console.WriteLine($"Days: {difference.Days}");
+        Console.WriteLine($"Hours: {difference.TotalHours}");
+        Console.WriteLine($"Minutes: {difference.TotalMinutes}");
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

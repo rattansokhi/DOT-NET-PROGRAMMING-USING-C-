@@ -1,0 +1,92 @@
+41. Simple Banking Application in C#
+using System;
+
+class BankAccount
+{
+    private string accountHolder;
+    private double balance;
+
+    public BankAccount(string name, double initialBalance)
+    {
+        accountHolder = name;
+        balance = initialBalance;
+    }
+
+    public void Deposit(double amount)
+    {
+        balance += amount;
+        Console.WriteLine($"Deposited: {amount}");
+    }
+
+    public void Withdraw(double amount)
+    {
+        if (amount > balance)
+        {
+            Console.WriteLine("Error: Insufficient balance!");
+        }
+        else
+        {
+            balance -= amount;
+            Console.WriteLine($"Withdrawn: {amount}");
+        }
+    }
+
+    public void CheckBalance()
+    {
+        Console.WriteLine($"\nCurrent Balance: {balance}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter Account Holder Name: ");
+        string name = Console.ReadLine();
+
+        Console.Write("Enter Initial Balance: ");
+        double initialBalance = double.Parse(Console.ReadLine());
+
+        BankAccount account = new BankAccount(name, initialBalance);
+
+        while (true)
+        {
+            Console.WriteLine("\n--- Banking Menu ---");
+            Console.WriteLine("1. Deposit Money");
+            Console.WriteLine("2. Withdraw Money");
+            Console.WriteLine("3. Check Balance");
+            Console.WriteLine("4. Exit");
+            Console.Write("Choose an option: ");
+
+            int choice = int.Parse(Console.ReadLine());
+
+            switch (choice)
+            {
+                case 1:
+                    Console.Write("Enter amount to deposit: ");
+                    double dep = double.Parse(Console.ReadLine());
+                    account.Deposit(dep);
+                    break;
+
+                case 2:
+                    Console.Write("Enter amount to withdraw: ");
+                    double wd = double.Parse(Console.ReadLine());
+                    account.Withdraw(wd);
+                    break;
+
+                case 3:
+                    account.CheckBalance();
+                    break;
+
+                case 4:
+                    Console.WriteLine("\nThank you for using the banking app!");
+                    Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+                    return;
+
+                default:
+                    Console.WriteLine("Invalid option! Try again.");
+                    break;
+            }
+        }
+    }
+}

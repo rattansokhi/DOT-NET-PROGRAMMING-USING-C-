@@ -1,0 +1,44 @@
+31. Properties and Indexers in C#
+using System;
+
+class Student
+{
+    private string[] subjects = new string[5];
+
+    // Property
+    public string Name { get; set; }
+
+    // Indexer
+    public string this[int index]
+    {
+        get { return subjects[index]; }
+        set { subjects[index] = value; }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student s = new Student();
+
+        // Using property
+        s.Name = "Rattan Singh Sokhi";
+        Console.WriteLine("Student Name: " + s.Name);
+
+        // Using indexer
+        s[0] = "Math";
+        s[1] = "Science";
+        s[2] = "English";
+        s[3] = "Computers";
+        s[4] = "Punjabi";
+
+        Console.WriteLine("\nSubjects using Indexer:");
+        for (int i = 0; i < 5; i++)
+        {
+            Console.WriteLine($"Subject {i + 1}: {s[i]}");
+        }
+
+        Console.WriteLine("\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

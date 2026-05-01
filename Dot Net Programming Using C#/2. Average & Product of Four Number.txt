@@ -1,0 +1,28 @@
+2. Average & Product of Four Numbers in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter first number: ");
+        int n1 = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter second number: ");
+        int n2 = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter third number: ");
+        int n3 = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter fourth number: ");
+        int n4 = int.Parse(Console.ReadLine());
+
+        int product = n1 * n2 * n3 * n4;
+        double average = (n1 + n2 + n3 + n4) / 4.0;
+
+        Console.WriteLine($"\nAverage = {average}");
+        Console.WriteLine($"Product = {product}");
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

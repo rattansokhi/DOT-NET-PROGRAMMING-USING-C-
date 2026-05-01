@@ -1,0 +1,74 @@
+15. Matrix Multiplication Using Rectangular Arrays in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter rows of first matrix: ");
+        int r1 = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter columns of first matrix: ");
+        int c1 = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter rows of second matrix: ");
+        int r2 = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter columns of second matrix: ");
+        int c2 = int.Parse(Console.ReadLine());
+
+        if (c1 != r2)
+        {
+            Console.WriteLine("Matrix multiplication NOT possible. Columns of first matrix must equal rows of second.");
+            return;
+        }
+
+        int[,] A = new int[r1, c1];
+        int[,] B = new int[r2, c2];
+        int[,] C = new int[r1, c2];
+
+        Console.WriteLine("\nEnter elements of first matrix:");
+        for (int i = 0; i < r1; i++)
+        {
+            for (int j = 0; j < c1; j++)
+            {
+                A[i, j] = int.Parse(Console.ReadLine());
+            }
+        }
+
+        Console.WriteLine("\nEnter elements of second matrix:");
+        for (int i = 0; i < r2; i++)
+        {
+            for (int j = 0; j < c2; j++)
+            {
+                B[i, j] = int.Parse(Console.ReadLine());
+            }
+        }
+
+        // Matrix Multiplication
+        for (int i = 0; i < r1; i++)
+        {
+            for (int j = 0; j < c2; j++)
+            {
+                C[i, j] = 0;
+
+                for (int k = 0; k < c1; k++)
+                {
+                    C[i, j] += A[i, k] * B[k, j];
+                }
+            }
+        }
+
+        Console.WriteLine("\nResultant Matrix:");
+        for (int i = 0; i < r1; i++)
+        {
+            for (int j = 0; j < c2; j++)
+            {
+                Console.Write(C[i, j] + " ");
+            }
+            Console.WriteLine();
+        }
+
+        Console.WriteLine("\nThis Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}

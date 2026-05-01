@@ -1,0 +1,18 @@
+6. Check Whether Number is Even or Odd in C#
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter a number: ");
+        int num = int.Parse(Console.ReadLine());
+
+        if (num % 2 == 0)
+            Console.WriteLine($"{num} is Even.");
+        else
+            Console.WriteLine($"{num} is Odd.");
+
+        Console.WriteLine("This Program is run & executed by Rattan Singh Sokhi  Seat No. 2523915044");
+    }
+}
